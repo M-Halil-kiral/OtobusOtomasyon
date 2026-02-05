@@ -17,5 +17,30 @@ namespace OtobusOtomasyon
         {
             InitializeComponent();
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (textBox1.Text == "admin" && textBox2.Text == "1234")
+            {
+                // 1. Gitmek istediğin formun isminden bir nesne oluştur
+                otobusler frmOtobus = new otobusler();
+
+                // 2. Yeni formu göster
+                frmOtobus.Show();
+
+                // 3. Mevcut giriş formunu gizle (Kapatırsan program tamamen sonlanır)
+                this.Hide();
+            }
+            else
+            {
+                MessageBox.Show("Kullanıcı adı veya şifre hatalı!");
+            }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            textBox1.Text = "admin";
+            textBox2.Text = "1234";
+        }
     }
 }
