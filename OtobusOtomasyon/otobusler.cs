@@ -118,32 +118,39 @@ namespace OtobusOtomasyon
 
         private void button3_Click(object sender, EventArgs e)
         {
-            try
-    {
-        baglanti.Open();
-        // SET kısmında hangi kolonların değişeceğini yazıyoruz
-        string sorgu = "UPDATE Otobusler SET Plaka=@p1, MarkaModel=@p2, YakitTipi=@p3, KoltukSayisi=@p4, AktifMi=@p5 WHERE Id=@pId";
+                    try
+            {
+                baglanti.Open();
+                // SET kısmında hangi kolonların değişeceğini yazıyoruz
+                string sorgu = "UPDATE Otobusler SET Plaka=@p1, MarkaModel=@p2, YakitTipi=@p3, KoltukSayisi=@p4, AktifMi=@p5 WHERE Id=@pId";
         
-        SqlCommand komut = new SqlCommand(sorgu, baglanti);
+                SqlCommand komut = new SqlCommand(sorgu, baglanti);
         
-        komut.Parameters.AddWithValue("@p1", textBox2.Text);
-        komut.Parameters.AddWithValue("@p2", textBox3.Text);
-        komut.Parameters.AddWithValue("@p3", textBox4.Text);
-        komut.Parameters.AddWithValue("@p4", Convert.ToInt32(textBox5.Text));
-        komut.Parameters.AddWithValue("@p5", checkBox1.Checked);
-        komut.Parameters.AddWithValue("@pId", textBox1.Text); // Hangi satırın güncelleneceğini belirleyen ID
+                komut.Parameters.AddWithValue("@p1", textBox2.Text);
+                komut.Parameters.AddWithValue("@p2", textBox3.Text);
+                komut.Parameters.AddWithValue("@p3", textBox4.Text);
+                komut.Parameters.AddWithValue("@p4", Convert.ToInt32(textBox5.Text));
+                komut.Parameters.AddWithValue("@p5", checkBox1.Checked);
+                komut.Parameters.AddWithValue("@pId", textBox1.Text); // Hangi satırın güncelleneceğini belirleyen ID
 
-        komut.ExecuteNonQuery();
-        baglanti.Close();
+                komut.ExecuteNonQuery();
+                baglanti.Close();
 
-        MessageBox.Show("Otobüs bilgileri başarıyla güncellendi!");
-        OtobusListele(); // Listeyi yenile ki değişiklikleri gör
-    }
-    catch (Exception ex)
-    {
-        if (baglanti.State == ConnectionState.Open) baglanti.Close();
-        MessageBox.Show("Güncelleme hatası: " + ex.Message);
-    }
+                MessageBox.Show("Otobüs bilgileri başarıyla güncellendi!");
+                OtobusListele(); // Listeyi yenile ki değişiklikleri gör
+            }
+            catch (Exception ex)
+            {
+                if (baglanti.State == ConnectionState.Open) baglanti.Close();
+                MessageBox.Show("Güncelleme hatası: " + ex.Message);
+            }
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            personeller personellerFormu = new personeller();
+            personellerFormu.Show();
+            this.Close();
         }
     }
 }
